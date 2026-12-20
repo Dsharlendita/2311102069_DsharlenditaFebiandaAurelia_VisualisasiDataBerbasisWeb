@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Gempa Bumi Indonesia 2022–2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js dari CDN, sama seperti di praktikum -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="isi">
+      <p class="label-kecil">Tugas Visualisasi Data · Data BMKG via Kaggle</p>
+      <h1>Dashboard Gempa Bumi Indonesia 2022–2026</h1>
+      <p class="sub">Seberapa sering gempa terjadi di Indonesia, di mana paling banyak, dan seberapa kuat?</p>
+    </div>
+  </header>
+
+  <main class="isi">
+
+    <div class="kotak-error" id="pesanError" hidden></div>
+
+    <!-- kartu ringkasan -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-judul">Total gempa tercatat</span>
+        <span class="kpi-angka" id="kpiTotal">–</span>
+        <span class="kpi-ket">Jan 2022 – Jun 2026</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-judul">Rata-rata per hari</span>
+        <span class="kpi-angka" id="kpiPerHari">–</span>
+        <span class="kpi-ket">gempa / hari</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-judul">Gempa magnitudo ≥ 5</span>
+        <span class="kpi-angka" id="kpiKuat">–</span>
+        <span class="kpi-ket" id="kpiKuatPersen">&nbsp;</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-judul">Gempa terkuat</span>
+        <span class="kpi-angka" id="kpiMaks">–</span>
+        <span class="kpi-ket" id="kpiMaksKet">&nbsp;</span>
+      </div>
+    </section>
+
+    <!-- line chart lebar penuh -->
+    <section class="card">
+      <h2>Jumlah Gempa per Bulan</h2>
+      <p class="ket">Banyaknya gempa yang tercatat BMKG setiap bulan, Januari 2022 – Juni 2026.</p>
+      <div class="chart-box tinggi-line"><canvas id="lineChart"></canvas></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>10 Wilayah dengan Gempa Terbanyak</h2>
+        <p class="ket">Nama wilayah sesuai kolom <i>remark</i> pada data BMKG.</p>
+        <div class="chart-box tinggi-bar"><canvas id="barChart"></canvas></div>
+      </section>
+
+      <section class="card">
+        <h2>Proporsi Gempa Berdasarkan Magnitudo</h2>
+        <p class="ket">Sebagian besar gempa berkekuatan kecil.</p>
+        <div class="chart-box tinggi-pie"><canvas id="pieChart"></canvas></div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="isi">
+    <p><b>Sumber data:</b> Earthquakes in Indonesia (kekavigi), Kaggle —
+      <a href="https://www.kaggle.com/datasets/kekavigi/earthquakes-in-indonesia" target="_blank">kaggle.com/datasets/kekavigi/earthquakes-in-indonesia</a>.
+      Data asli dari Repositori Gempa BMKG (file <i>katalog_gempa_v2.tsv</i>).</p>
+    <p class="catatan">Catatan: yang dihitung adalah gempa yang <b>tercatat</b> oleh BMKG di wilayah Indonesia (11° LS – 6° LU, 95° – 141° BT), Januari 2022 – Juni 2026. Data Juli 2026 tidak dipakai karena belum lengkap satu bulan. Tanggal mengikuti waktu UTC.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

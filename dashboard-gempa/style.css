@@ -1,0 +1,125 @@
+/* ===== warna utama ===== */
+:root {
+  --latar: #f5f3ef;
+  --kartu: #ffffff;
+  --teks: #1f2937;
+  --teks2: #6b7280;
+  --garis: #e7e2d9;
+  --navy: #1e3a5f;
+  --oranye: #e4572e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  background: var(--latar);
+  color: var(--teks);
+}
+
+.isi {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== header ===== */
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 40px 0 90px;
+}
+.label-kecil {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #f6b89f;
+  font-weight: 600;
+}
+.header h1 {
+  margin: 8px 0;
+  font-size: 34px;
+  font-weight: 800;
+}
+.sub {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 16px;
+}
+
+main { margin-top: -60px; }
+
+/* ===== kartu angka (KPI) ===== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.kpi {
+  background: var(--kartu);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border-top: 4px solid var(--oranye);
+  display: flex;
+  flex-direction: column;
+}
+.kpi-judul { font-size: 13px; color: var(--teks2); font-weight: 500; }
+.kpi-angka { font-size: 30px; font-weight: 800; color: var(--navy); margin: 4px 0; }
+.kpi-ket { font-size: 12px; color: var(--teks2); }
+
+/* ===== kartu chart ===== */
+.card {
+  background: var(--kartu);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+.card h2 { margin: 0; font-size: 18px; color: var(--navy); }
+.ket { margin: 4px 0 14px; font-size: 13px; color: var(--teks2); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.chart-box { position: relative; }
+.tinggi-line { height: 320px; }
+.tinggi-bar { height: 380px; }
+.tinggi-pie { height: 380px; }
+
+/* ===== pesan error ===== */
+.kotak-error {
+  background: #fdecea;
+  color: #9b1d20;
+  border: 1px solid #f5c2bd;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+/* ===== footer ===== */
+footer {
+  font-size: 13px;
+  color: var(--teks2);
+  padding-bottom: 40px !important;
+}
+footer a { color: var(--oranye); }
+.catatan { font-style: italic; }
+
+/* ===== responsif untuk HP ===== */
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .header h1 { font-size: 26px; }
+  .kpi-angka { font-size: 24px; }
+  .card { padding: 16px; }
+  .tinggi-line { height: 260px; }
+}
