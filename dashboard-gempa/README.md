@@ -52,7 +52,7 @@ Semua chart punya judul, label sumbu, dan tooltip (keterangan saat kursor diarah
 
 ## Screenshot
 ![Tampilan dashboard](screenshot-desktop.png)
-![Tampilan di HP](screenshot-hp.png)![Uploading 39e5yn04VC.png…]()
+![Tampilan di HP](screenshot-hp.png)
 
 
 ## Pembuat
