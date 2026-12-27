@@ -1,17 +1,15 @@
 // Dashboard Gempa Bumi Indonesia 2022-2026
-// data diambil dari file csv di folder data/ (hasil saringan katalog_gempa_v2.tsv dari Kaggle, sumber asli BMKG)
-// cara menyaringnya ada di scripts/olah_data.py
 
 // periode data: Januari 2022 - Juni 2026
 const tahunAwal = 2022;
 const tahunAkhir = 2026;
-const bulanTerakhir2026 = 6; // data 2026 hanya sampai Juni
+const bulanTerakhir2026 = 6; // data 2026 cmn sampai bulan Juni
 
 // warna yang dipakai di chart
 const warnaNavy = "#1e3a5f";
 const warnaOranye = "#e4572e";
 
-// kategori magnitudo untuk pie chart (warna makin gelap = makin kuat)
+// kategori magnitudo pie chart (warna makin gelap = makin kuat)
 const daftarKategori = ["Kecil (< 4)", "Sedang (4 – 4,9)", "Kuat (5 – 5,9)", "Sangat kuat (≥ 6)"];
 const warnaKategori = {
   "Kecil (< 4)": "#f6c177",
@@ -23,12 +21,12 @@ const warnaKategori = {
 const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni",
   "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
-// variabel global untuk nyimpan data setelah csv dibaca
+// variabel global untuk menyimpan data setelah csv dibaca
 let dataGempa = [];
 
-// ================= fungsi bantu =================
+// fungsi bantu
 
-// format angka gaya indonesia, misal 53444 -> 53.444, 32.5 -> 32,5
+// format angka 
 function formatAngka(angka, desimal) {
   return angka.toLocaleString("id-ID", { minimumFractionDigits: desimal, maximumFractionDigits: desimal });
 }
@@ -52,11 +50,8 @@ function formatTanggal(tanggal) {
   return parseInt(bagian[2]) + " " + namaBulan[parseInt(bagian[1]) - 1] + " " + bagian[0];
 }
 
-// ================= baca csv =================
+// membaca csv
 
-// isi csv bentuknya:
-// baris 1 = judul kolom (tanggal;kedalaman;magnitudo;wilayah), baris 2 dst = data
-// pemisahnya titik koma (;) karena nama wilayah ada yang pakai koma, misal "Sumba Region, Indonesia"
 function bacaCSV(teks) {
   let hasil = [];
   let baris = teks.trim().split("\n");
@@ -64,7 +59,7 @@ function bacaCSV(teks) {
     let kolom = baris[i].split(";");
     hasil.push({
       tanggal: kolom[0],
-      bulan: kolom[0].slice(0, 7), // contoh: "2022-01"
+      bulan: kolom[0].slice(0, 7), 
       kedalaman: parseFloat(kolom[1]),
       mag: parseFloat(kolom[2]),
       wilayah: kolom[3].trim(),
@@ -81,19 +76,19 @@ async function ambilData() {
   let teks = await respon.text();
   dataGempa = bacaCSV(teks);
 
-  // cek sederhana biar ketahuan kalau ada yang salah
+  // cek 
   if (dataGempa.length == 0) {
     throw new Error("data gempa kosong");
   }
 }
 
-// ================= KPI =================
+// KPI
 
-// animasi angka naik dari 0 (count-up)
+// animasi angka naik dari 0 
 function animasiAngka(id, target, desimal) {
   let el = document.getElementById(id);
   let sekarang = 0;
-  let langkah = target / 60; // kira-kira 60 frame
+  let langkah = target / 60; // kira-kira aja
   let timer = setInterval(function () {
     sekarang = sekarang + langkah;
     if (sekarang >= target) {
@@ -107,12 +102,12 @@ function animasiAngka(id, target, desimal) {
 function isiKPI() {
   let total = dataGempa.length;
 
-  // jumlah hari dari 1 jan 2022 sampai 30 juni 2026
+  // 1 jan 2022 sampai 30 juni 2026
   let hariAwal = new Date(tahunAwal, 0, 1);
   let hariAkhir = new Date(tahunAkhir, bulanTerakhir2026 - 1, 30);
   let jumlahHari = Math.round((hariAkhir - hariAwal) / (1000 * 60 * 60 * 24)) + 1;
 
-  // hitung gempa kuat (>= 5) dan cari yang paling kuat
+  // hitung gempa (>= 5) dan mencari mana yang paling kuat
   let jumlahKuat = 0;
   let terkuat = dataGempa[0];
   for (let g of dataGempa) {
@@ -129,10 +124,10 @@ function isiKPI() {
   document.getElementById("kpiMaksKet").textContent = terkuat.wilayah.replace(", Indonesia", "") + ", " + formatTanggal(terkuat.tanggal);
 }
 
-// ================= Chart 1: line jumlah gempa per bulan =================
+// chart 1: line jumlah gempa per bulan
 
 function buatLineChart() {
-  // hitung jumlah gempa tiap bulan, misal hitung["2022-01"] = 1010
+  // menghitung jumlah gempa tiap bulan
   let hitung = {};
   for (let g of dataGempa) {
     if (hitung[g.bulan] == undefined) {
@@ -141,14 +136,14 @@ function buatLineChart() {
     hitung[g.bulan]++;
   }
 
-  // susun label dan data dari Januari 2022 sampai Juni 2026
+  // menyusun label dan data dari Januari 2022 - Juni 2026
   let labelBulan = [];
   let jumlahPerBulan = [];
   for (let t = tahunAwal; t <= tahunAkhir; t++) {
     for (let b = 1; b <= 12; b++) {
       if (t == tahunAkhir && b > bulanTerakhir2026) break;
 
-      // bulan 1-9 ditambah 0 di depan, jadi "01" ... "09"
+      // bulan 1-9 ditambah 0 di depan
       let teksBulan = String(b);
       if (b < 10) {
         teksBulan = "0" + b;
@@ -201,10 +196,10 @@ function buatLineChart() {
   });
 }
 
-// ================= Chart 2: bar 10 wilayah terbanyak =================
+// Chart 2: bar 10 wilayah terbanyak
 
 function buatBarChart() {
-  // hitung jumlah gempa tiap wilayah
+  // menghitung jumlah gempa tiap wilayah
   let hitung = {};
   for (let g of dataGempa) {
     if (hitung[g.wilayah] == undefined) {
@@ -213,7 +208,7 @@ function buatBarChart() {
     hitung[g.wilayah]++;
   }
 
-  // ubah jadi array lalu urutkan dari yang terbanyak
+  // mengubah menjadi dalam bentuk array kemudian diurutkan dari yang terbanyak
   let daftar = [];
   for (let nama in hitung) {
     daftar.push({ nama: nama, jumlah: hitung[nama] });
@@ -241,7 +236,7 @@ function buatBarChart() {
       }],
     },
     options: {
-      indexAxis: "y", // biar batangnya horizontal
+      indexAxis: "y", // ini biar batangnya horizontal
       responsive: true,
       maintainAspectRatio: false,
       scales: {
@@ -263,7 +258,7 @@ function buatBarChart() {
   });
 }
 
-// ================= Chart 3: pie proporsi magnitudo =================
+// Chart 3: pie proporsi magnitudo
 
 function buatPieChart() {
   let jumlahPerKategori = [];
@@ -304,10 +299,9 @@ function buatPieChart() {
   });
 }
 
-// ================= jalankan semua =================
+// run
 
 async function mulai() {
-  // pengaturan umum chart.js
   Chart.defaults.font.family = "Plus Jakarta Sans, sans-serif";
   Chart.defaults.color = "#6b7280";
 

@@ -1,7 +1,7 @@
 # Dashboard Gempa Bumi Indonesia 2022–2026
 
-🌐 **Link deployment:** https://nama-project.vercel.app  ← ganti dengan URL Vercel kamu
-📁 **Repository:** https://github.com/username/dashboard-gempa  ← ganti dengan link GitHub kamu
+**Link deployment:** https://nama-project.vercel.app  ← ganti dengan URL Vercel kamu
+**Repository:** https://github.com/username/dashboard-gempa  ← ganti dengan link GitHub kamu
 
 ## Tujuan Dashboard
 Indonesia berada di pertemuan beberapa lempeng tektonik sehingga gempa bumi sering terjadi. Dashboard ini dibuat untuk menjawab tiga pertanyaan dari data BMKG periode Januari 2022 – Juni 2026:
@@ -46,28 +46,10 @@ Semua chart punya judul, label sumbu, dan tooltip (keterangan saat kursor diarah
 - Python + pandas untuk menyaring data (`scripts/olah_data.py`)
 - GitHub + Vercel untuk deployment
 
-## Cara Menjalankan di Lokal
-Data dibaca dari file CSV memakai `fetch()`, jadi `index.html` harus dibuka lewat server lokal, misalnya **Live Server** di VS Code (klik kanan `index.html` → Open with Live Server). Kalau dibuka dengan double click, browser memblokir pembacaan file CSV.
-
-Untuk membuat ulang file data: unduh dataset dari Kaggle, taruh `katalog_gempa_v2.tsv` di folder `scripts/`, lalu jalankan `python olah_data.py` dari dalam folder itu.
-
-## Struktur Folder
-```
-dashboard-gempa/
-├── index.html              ← halaman dashboard
-├── style.css               ← tampilan
-├── app.js                  ← membaca CSV dan membuat chart
-├── data/
-│   └── gempa_2022_2026.csv ← data hasil saringan
-├── scripts/
-│   └── olah_data.py        ← skrip penyaring data
-└── README.md
-```
-
 ## Screenshot
 ![Tampilan dashboard](screenshot-desktop.png)
 ![Tampilan di HP](screenshot-hp.png)
 ← tambahkan screenshot setelah dashboard berjalan di Vercel
 
 ## Pembuat
-[Nama] — [NIM]
+D'sharlendita Febianda Aurelia — 2311102069
