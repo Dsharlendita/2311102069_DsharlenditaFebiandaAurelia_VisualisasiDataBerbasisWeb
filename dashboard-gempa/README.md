@@ -1,5 +1,7 @@
 # Dashboard Gempa Bumi Indonesia 2022–2026
 
+**Dibuat Oleh:** D'sharlendita Febianda Aurelia — 2311102069
+
 **Link deployment:** [https://nama-project.vercel.app](https://2311102069dsharlenditafebiandaaurel.vercel.app/)
 
 **Repository:** https://github.com/Dsharlendita/2311102069_DsharlenditaFebiandaAurelia_VisualisasiDataBerbasisWeb
@@ -55,5 +57,5 @@ Semua chart punya judul, label sumbu, dan tooltip (keterangan saat kursor diarah
 ![Tampilan di HP](screenshot-hp.png)
 
 
-## Pembuat
+##
 D'sharlendita Febianda Aurelia — 2311102069
