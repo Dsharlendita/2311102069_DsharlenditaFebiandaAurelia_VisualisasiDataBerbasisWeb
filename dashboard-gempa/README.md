@@ -1,7 +1,8 @@
 # Dashboard Gempa Bumi Indonesia 2022–2026
 
-**Link deployment:** https://nama-project.vercel.app  ← ganti dengan URL Vercel kamu
-**Repository:** https://github.com/username/dashboard-gempa  ← ganti dengan link GitHub kamu
+**Link deployment:** [https://nama-project.vercel.app](https://2311102069dsharlenditafebiandaaurel.vercel.app/)
+
+**Repository:** https://github.com/Dsharlendita/2311102069_DsharlenditaFebiandaAurelia_VisualisasiDataBerbasisWeb
 
 ## Tujuan Dashboard
 Indonesia berada di pertemuan beberapa lempeng tektonik sehingga gempa bumi sering terjadi. Dashboard ini dibuat untuk menjawab tiga pertanyaan dari data BMKG periode Januari 2022 – Juni 2026:
@@ -13,12 +14,15 @@ Indonesia berada di pertemuan beberapa lempeng tektonik sehingga gempa bumi seri
 - **Nama dataset:** Earthquakes in Indonesia
 - **Sumber:** Kaggle, https://www.kaggle.com/datasets/kekavigi/earthquakes-in-indonesia (data asli dari Repositori Gempa BMKG)
 - **File asli:** `katalog_gempa_v2.tsv`, berisi 176.384 catatan gempa dari November 2008 sampai 14 Juli 2026. File ini mencatat juga gempa di luar Indonesia, misalnya Filipina, Fiji, dan Kamchatka.
-- **Pengolahan:** file asli berukuran 31 MB sehingga terlalu berat dibuka di browser. Skrip `scripts/olah_data.py` (pandas) menyaringnya menjadi `data/gempa_2022_2026.csv` (2,1 MB) dengan langkah:
-  1. Mengambil kolom tanggal, kedalaman, magnitudo, dan lokasi.
-  2. Membuang baris yang magnitudo atau lokasinya kosong.
-  3. Mengambil periode 1 Januari 2022 – 30 Juni 2026. Juli 2026 tidak dipakai karena belum lengkap satu bulan.
-  4. Mengambil gempa di wilayah Indonesia (11° LS – 6° LU, 95° – 141° BT) dan membuang gempa berlabel Filipina yang masih masuk kotak koordinat itu.
-  5. Membulatkan magnitudo menjadi 1 angka di belakang koma, seperti yang diumumkan BMKG.
+- **Pengolahan:** file asli berukuran 31 MB sehingga terlalu berat dibuka di browser. Skrip `scripts/olah_data.py` (pandas) menyaringnya menjadi `data/gempa_2022_2026.csv` (2,1 MB).
+
+Langkah pengolahan:
+
+1. Mengambil kolom tanggal, kedalaman, magnitudo, dan lokasi.
+2. Membuang baris yang magnitudo atau lokasinya kosong.
+3. Mengambil periode 1 Januari 2022 – 30 Juni 2026. Juli 2026 tidak dipakai karena belum lengkap satu bulan.
+4. Mengambil gempa di wilayah Indonesia (11° LS – 6° LU, 95° – 141° BT) dan membuang gempa berlabel Filipina yang masih masuk kotak koordinat itu.
+5. Membulatkan magnitudo menjadi 1 angka di belakang koma, seperti yang diumumkan BMKG.
 
   Hasilnya **53.444 gempa**.
 
@@ -48,8 +52,8 @@ Semua chart punya judul, label sumbu, dan tooltip (keterangan saat kursor diarah
 
 ## Screenshot
 ![Tampilan dashboard](screenshot-desktop.png)
-![Tampilan di HP](screenshot-hp.png)
-← tambahkan screenshot setelah dashboard berjalan di Vercel
+![Tampilan di HP](screenshot-hp.png)![Uploading 39e5yn04VC.png…]()
+
 
 ## Pembuat
 D'sharlendita Febianda Aurelia — 2311102069
