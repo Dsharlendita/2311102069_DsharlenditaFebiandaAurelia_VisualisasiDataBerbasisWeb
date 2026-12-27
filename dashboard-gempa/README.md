@@ -2,7 +2,7 @@
 
 **Dibuat Oleh:** D'sharlendita Febianda Aurelia — 2311102069
 
-**Link deployment:** [https://nama-project.vercel.app](https://2311102069dsharlenditafebiandaaurel.vercel.app/)
+**Link deployment:** https://2311102069dsharlenditafebiandaaurel.vercel.app/
 
 **Repository:** https://github.com/Dsharlendita/2311102069_DsharlenditaFebiandaAurelia_VisualisasiDataBerbasisWeb
 
